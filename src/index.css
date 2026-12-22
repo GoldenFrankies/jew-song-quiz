@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #fff2f7;
+    color: #231924;
+    color-scheme: light;
+  }
+
+  body {
+    font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #fff2f7;
+    color: #231924;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Kanit', 'Prompt', sans-serif;
+  }
+}
+
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.22);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-1 { animation: eq-bar 0.55s ease-in-out infinite; will-change: transform; }
+.animate-eq-2 { animation: eq-bar 0.72s ease-in-out infinite 0.1s; will-change: transform; }
+.animate-eq-3 { animation: eq-bar 0.48s ease-in-out infinite 0.2s; will-change: transform; }
+.animate-eq-4 { animation: eq-bar 0.65s ease-in-out infinite 0.05s; will-change: transform; }
+.animate-eq-5 { animation: eq-bar 0.52s ease-in-out infinite 0.18s; will-change: transform; }
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #fce7f3;
+}
+::-webkit-scrollbar-thumb {
+  background: #f9a8d4;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ec4899;
+}
