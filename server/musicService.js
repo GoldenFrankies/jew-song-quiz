@@ -224,7 +224,7 @@ export const MEGA_HITS_LIST = [
   { title: 'Because of You, I Shine', artist: 'BUS' },
   { title: 'ทรงอย่างแบด', artist: 'Paper Planes' },
   { title: 'เสแสร้ง', artist: 'Paper Planes' },
-  { title: 'นะหน้าทอง', artist: 'โจอี้ ภูวศิษฐ์' },
+  { title: 'นะหน้าทอง', artist: 'Joey Phuwasit' },
   { title: 'กีดกัน', artist: 'Billkin' },
   { title: 'ชอบตัวเองตอนอยู่กับเธอ', artist: 'Billkin' },
   { title: 'Fire Boy', artist: 'PP Krit' },
@@ -237,6 +237,13 @@ export const MEGA_HITS_LIST = [
   { title: 'เฉยเมย', artist: 'YOUNGOHM' },
   { title: 'ก่อนฤดูฝน', artist: 'THE TOYS' },
   { title: 'ลาลาลอย', artist: 'THE TOYS' },
+  { title: 'หน้าหนาวที่แล้ว', artist: 'THE TOYS' },
+  { title: 'นอนได้แล้ว', artist: 'THE TOYS' },
+  { title: '04:00', artist: 'THE TOYS' },
+  { title: 'เมะ', artist: 'THE TOYS' },
+  { title: 'พูดไม่ออก', artist: 'THE TOYS' },
+  { title: 'อาหมวยหาย', artist: 'THE TOYS' },
+  { title: 'ไวน์ลดา', artist: 'THE TOYS' },
   { title: 'วายร้าย', artist: 'URBOYTJ' },
   { title: 'แดงกับเขียว', artist: 'TaitosmitH' },
   // ฮิตอมตะร้องตามได้ทุกคน (90s–2010s)
@@ -285,7 +292,6 @@ export const MEGA_HITS_LIST = [
   { title: 'ลบไม่ได้ช่วยให้ลืม', artist: 'INK WARUNTORN' },
   { title: 'เกี่ยวกันไหม', artist: 'INK WARUNTORN' },
   { title: 'เหงา เหงา', artist: 'INK WARUNTORN' },
-  { title: 'Stay', artist: 'PUN' },
   { title: 'ท้ายปี', artist: 'Only Monday' },
   { title: 'จดจำ', artist: 'Only Monday' },
   { title: 'ไม่เปลี่ยนเลย', artist: 'Fellow Fellow' },
@@ -309,7 +315,7 @@ export const MEGA_HITS_LIST = [
   { title: 'Lover Boy', artist: 'Phum Viphurit' },
   { title: 'รอให้เธอบอก', artist: 'Whal & Dolph' },
   { title: 'พักก่อน', artist: 'MILLI' },
-  { title: 'ดวงเดือน', artist: 'โจอี้ ภูวศิษฐ์' },
+  { title: 'ดวงเดือน', artist: 'Joey Phuwasit' },
   { title: 'ยาพิษ', artist: 'Bodyslam' },
   { title: 'อกหัก', artist: 'Bodyslam' },
   { title: 'งมงาย', artist: 'Bodyslam' },
@@ -522,7 +528,7 @@ export const CATEGORIES = {
 };
 
 export const FEATURED_ARTISTS = [
-  'Mirrr', 'BLVCKHEART', 'Three Man Down', 'Tilly Birds', 'BOWKYLION', 'Jeff Satur',
+  'Mirrr', 'BLVCKHEART', 'THE TOYS', 'Three Man Down', 'Tilly Birds', 'BOWKYLION', 'Jeff Satur',
   'NONT TANONT', 'INK WARUNTORN', 'PUN', 'Only Monday', 'Fellow Fellow',
   'Yented', 'Season Five', 'YOUNGOHM', 'WANYAi', 'MAIYARAP', 'Musketeers', 'Badmixy',
   'Dept', 'Safeplanet', 'Anatomy Rabbit', 'BUS because of you i shine',
@@ -819,7 +825,7 @@ async function fetchExactHitSong({ title, artist }) {
   if (artistCached?.songs?.length) {
     const found = artistCached.songs.find((s) => {
       const nt = normalizeText(s.cleanTitle || s.title);
-      return nt === normTargetTitle || nt.includes(normTargetTitle) || normTargetTitle.includes(nt);
+      return nt.length >= 2 && (nt === normTargetTitle || nt.includes(normTargetTitle) || normTargetTitle.includes(nt));
     });
     if (found) {
       cacheStore.artists[cacheKey] = { fetchedAt: Date.now(), songs: [found] };
@@ -845,8 +851,8 @@ async function fetchExactHitSong({ title, artist }) {
     const best = mapped.find((s) => {
       const nt = normalizeText(s.cleanTitle || s.title);
       const na = normalizeText(s.artist);
-      const titleOk = nt === normTargetTitle || nt.includes(normTargetTitle) || normTargetTitle.includes(nt);
-      const artistOk = na === normArtist || na.includes(normArtist) || normArtist.includes(na);
+      const titleOk = nt.length >= 2 && (nt === normTargetTitle || nt.includes(normTargetTitle) || normTargetTitle.includes(nt));
+      const artistOk = na.length >= 2 && (na === normArtist || na.includes(normArtist) || normArtist.includes(na));
       return titleOk && artistOk;
     });
 
@@ -1118,7 +1124,7 @@ export function getCacheStats() {
 // Warm up popular Thai artists in background on server start
 export async function warmupPopularArtists() {
   const priority = [
-    'Mirrr', 'BLVCKHEART', 'Three Man Down', 'Tilly Birds', 'BOWKYLION',
+    'Mirrr', 'BLVCKHEART', 'THE TOYS', 'Three Man Down', 'Tilly Birds', 'BOWKYLION',
     'Jeff Satur', 'NONT TANONT', 'INK WARUNTORN', 'PUN',
     'Only Monday', 'Fellow Fellow', 'BUS because of you i shine', '4EVE'
   ];
