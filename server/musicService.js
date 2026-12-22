@@ -145,6 +145,15 @@ export const ARTIST_ALIAS_GROUPS = [
   ['parn thanaporn', 'ปาน ธนพร', 'ปานธนพร'],
   ['palapon', 'พลพล'],
   ['lydia', 'ลิเดีย', 'ลิเดีย ศรัณย์รัชต์'],
+  ['kong huayrai', 'ก้อง ห้วยไร่', 'ก้องห้วยไร่', 'ก้อง'],
+  ['มนต์แคน แก่นคูน', 'monkaen', 'มนต์แคน'],
+  ['ไผ่ พงศธร', 'phai phongsathon', 'ไผ่พงศธร'],
+  ['เบิ้ล ปทุมราช', 'ble patumrach', 'เบิ้ลปทุมราช'],
+  ['ลำไย ไหทองคำ', 'lamyai', 'ลำไย'],
+  ['แซ็ค ชุมแพ', 'zack chumpae', 'แซ็คชุมแพ'],
+  ['ตั๊กแตน ชลดา', 'takkatan', 'ตั๊กแตน'],
+  ['ต่าย อรทัย', 'tai orathai', 'ต่ายอรทัย'],
+  ['ศาล สานศิลป์', 'san sansin', 'ศาลสานศิลป์'],
 ];
 
 export const SONG_ALIAS_GROUPS = [
@@ -268,6 +277,21 @@ export const MEGA_HITS_LIST = [
   { title: 'Fire Boy', artist: 'PP Krit' },
   { title: 'พบกันใหม่', artist: 'Polycat' },
   { title: 'อาวรณ์', artist: 'Polycat' },
+  { title: 'เวลาเธอยิ้ม', artist: 'Polycat' },
+  { title: 'มันเป็นใคร', artist: 'Polycat' },
+  { title: 'ดูดี', artist: 'Polycat' },
+  { title: 'เพื่อนไม่จริง', artist: 'Polycat' },
+  { title: 'เป็นเพราะฝน', artist: 'Polycat' },
+  { title: 'มัธยม', artist: 'Polycat' },
+  { title: 'ภักดี', artist: 'Polycat' },
+  { title: 'เพื่อนพระเอก', artist: 'Polycat' },
+  { title: 'ข้อความรูปยิ้ม', artist: 'Polycat' },
+  { title: 'ล้มแชมป์', artist: 'Polycat' },
+  { title: 'ข่าวดี', artist: 'Polycat' },
+  { title: 'ผู้ช่วยที่ดีที่สุด', artist: 'Polycat' },
+  { title: 'ถ้าเธอคิดจะลืมเขา', artist: 'Polycat' },
+  { title: 'ตอนที่เธอมานอนที่ตัก', artist: 'Polycat' },
+  { title: 'มานี่มา', artist: 'Polycat' },
   { title: 'ธรรมดาแสนพิเศษ', artist: 'Anatomy Rabbit' },
   { title: 'คำตอบ', artist: 'Safeplanet' },
   { title: 'ลา ลา ลา', artist: 'Dept' },
@@ -531,6 +555,24 @@ export const MEGA_HITS_LIST = [
   { title: 'ว่างแล้วช่วยโทรกลับ', artist: 'Lydia' },
   { title: 'คิดถึงฉันไหมเวลาที่เธอ', artist: 'Taxi' },
   { title: 'ต่อหน้าฉัน', artist: 'D2B' },
+  // ก้อง ห้วยไร่ + ลูกทุ่ง / อินดี้อีสานร้อยล้านวิว
+  { title: 'ไสว่าสิบ่ถิ่มกัน', artist: 'Kong Huayrai' },
+  { title: 'คู่คอง', artist: 'Kong Huayrai' },
+  { title: 'สายแนนหัวใจ', artist: 'Kong Huayrai' },
+  { title: 'ทางหินแห่', artist: 'Kong Huayrai' },
+  { title: 'โอ้ละน้อ', artist: 'Kong Huayrai' },
+  { title: 'คำว่าฮักกัน มันเหี่ยถิ่มไส', artist: 'มนต์แคน แก่นคูน' },
+  { title: 'วอนหลวงพ่อรวย', artist: 'มนต์แคน แก่นคูน' },
+  { title: 'คนบ้านเดียวกัน', artist: 'ไผ่ พงศธร' },
+  { title: 'ถิ่มอ้ายไว้ตรงนี้ล่ะ', artist: 'ไผ่ พงศธร' },
+  { title: 'อ้ายมีเหตุผล', artist: 'เบิ้ล ปทุมราช' },
+  { title: 'ผู้สาวขาเลาะ', artist: 'ลำไย ไหทองคำ' },
+  { title: 'เต่างอย', artist: 'จินตหรา พูนลาภ' },
+  { title: 'คำแพง', artist: 'แซ็ค ชุมแพ' },
+  { title: 'ไม่ใช่แฟนทำแทนไม่ได้', artist: 'ตั๊กแตน ชลดา' },
+  { title: 'ดอกหญ้าในป่าปูน', artist: 'ต่าย อรทัย' },
+  { title: 'ระเบิดเวลา', artist: 'ศาล สานศิลป์' },
+  { title: 'ขอบใจเด้อ', artist: 'ศาล สานศิลป์' },
 ];
 
 export const CATEGORIES = {
@@ -656,7 +698,7 @@ export const FEATURED_ARTISTS = [
   'Yented', 'Season Five', 'YOUNGOHM', 'WANYAi', 'MAIYARAP', 'Musketeers', 'Badmixy',
   'LAZYLOXY', 'SPRITE', 'SLAPKISS', 'LYKN', 'ETC.', 'วัชราวลี', 'Aof Pongsak', 'Pang Nakarin', 'Calories Blah Blah',
   'Dept', 'Safeplanet', 'Anatomy Rabbit', 'BUS because of you i shine',
-  '4EVE', 'PROXIE', 'Polycat', 'Billkin', 'PP Krit', 'Bodyslam',
+  '4EVE', 'PROXIE', 'Polycat', 'ก้อง ห้วยไร่', 'Billkin', 'PP Krit', 'Bodyslam',
   'Cocktail', 'Potato', 'Loso', 'Silly Fools', 'Joey Phuwasit',
   'Taylor Swift', 'The Weeknd', 'Bruno Mars', 'ROSÉ', 'NewJeans'
 ];
@@ -1248,7 +1290,8 @@ export function getCacheStats() {
 // Warm up popular Thai artists in background on server start
 export async function warmupPopularArtists() {
   const priority = [
-    'Mirrr', 'BLVCKHEART', 'THE TOYS', 'SARAN', 'Boy Peacemaker', 'Three Man Down', 'Tilly Birds', 'BOWKYLION',
+    'Mirrr', 'BLVCKHEART', 'THE TOYS', 'SARAN', 'Boy Peacemaker', 'Polycat', 'ก้อง ห้วยไร่',
+    'Three Man Down', 'Tilly Birds', 'BOWKYLION',
     'Jeff Satur', 'NONT TANONT', 'INK WARUNTORN', 'PUN',
     'Only Monday', 'Fellow Fellow', 'BUS because of you i shine', '4EVE'
   ];
