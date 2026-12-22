@@ -49,7 +49,7 @@ export const ARTIST_ALIAS_GROUPS = [
   ['room39', 'รูม39', 'รูม 39'],
   ['stamp', 'แสตมป์', 'แสตมป์ อภิวัชร์'],
   ['singto numchok', 'สิงโต นำโชค', 'สิงโตนำโชค', 'สิงโต'],
-  ['atom chanakan', 'อะตอม ชนกันต์', 'อะตอมชนกันต์', 'อะตอม'],
+  ['atom chanakan', 'atom', 'อะตอม ชนกันต์', 'อะตอมชนกันต์', 'อะตอม'],
   ['season five', 'ซีซั่นไฟว์', 'ซีซั่น ไฟว์'],
   ['klear', 'เคลียร์', 'เคลีย'],
   ['big ass', 'บิ๊กแอส', 'บิ๊ก แอส', 'บิกแอส'],
@@ -196,6 +196,13 @@ export const ARTIST_ALIAS_GROUPS = [
   ['ตั๊กแตน ชลดา', 'takkatan', 'ตั๊กแตน'],
   ['ต่าย อรทัย', 'tai orathai', 'ต่ายอรทัย'],
   ['ศาล สานศิลป์', 'san sansin', 'ศาลสานศิลป์'],
+  ['meyou', 'มิว', 'มิว ชิษณุชา', 'มียู'],
+  ['yungtarr', 'ยังตาร์', 'ยังตา', 'ยังต้า'],
+  ['z9', 'แซดไนน์', 'แซด9', 'ซี9'],
+  ['ae jirakorn', 'เอ๊ะ จิรากร', 'เอ๊ะจิรากร', 'แอ๊ะ จิรากร', 'แอ๊ะจิรากร', 'เอ๊ะ'],
+  ['laolom', 'เล้าโลม'],
+  ['ton thanasit', 'ต้น ธนษิต', 'ต้นธนษิต', 'ต้น ธนสิทธ์', 'ต้นธนสิทธ์'],
+  ['qler', 'คิวเลอร์', 'คิวเลอ'],
 ];
 
 export const SONG_ALIAS_GROUPS = [
@@ -240,6 +247,12 @@ export const SONG_ALIAS_GROUPS = [
   ['เจ้าของที่', 'my favorite'],
   ['ไม่รู้ดิ', 'keep it low key'],
   ['dejayou', 'เดจายู'],
+  ['pat tha ya', 'pattaya', 'พัทยา'],
+  ['kuromi', 'คุโรมิ', 'ได้แค่มอง'],
+  ['curse', 'รักใครไม่เป็น'],
+  ['จีบ', 'jeep'],
+  ['please', 'พลีส'],
+  ['long trip', 'ลองทริป'],
 ];
 
 function stripPunctuation(str = '') {
@@ -440,6 +453,31 @@ export const MEGA_HITS_LIST = [
   { title: 'Lover Boy', artist: 'Phum Viphurit' },
   { title: 'ดึงดัน', artist: 'Cocktail' },
   { title: 'ทักครับ', artist: 'Lipta' },
+  // MEYOU, QLER, Yungtarr, Z9, Atom, Ton Thanasit (ฮิต 2018+)
+  { title: 'ภาวนา', artist: 'MEYOU' },
+  { title: 'อิจฉา', artist: 'MEYOU' },
+  { title: 'วันนี้ปีที่แล้ว', artist: 'MEYOU' },
+  { title: 'ลูกคุณหนู', artist: 'MEYOU' },
+  { title: 'อีกแล้ว', artist: 'MEYOU' },
+  { title: 'พูดจริง', artist: 'MEYOU' },
+  { title: 'Pat Tha Ya', artist: 'MEYOU' },
+  { title: 'พอจะรู้', artist: 'MEYOU' },
+  { title: 'จีบ', artist: 'QLER' },
+  { title: 'แบบที่ฉันเคยทำ', artist: 'QLER' },
+  { title: 'กอด', artist: 'QLER' },
+  { title: 'ใจลอย', artist: 'QLER' },
+  { title: 'รูปถ่าย', artist: 'QLER' },
+  { title: 'ธันวาคม', artist: 'QLER' },
+  { title: 'มีร่มให้ยืม', artist: 'Yungtarr' },
+  { title: 'kuromi', artist: 'Yungtarr' },
+  { title: 'รบกวนไปไหม', artist: 'Yungtarr' },
+  { title: 'CURSE', artist: 'Z9' },
+  { title: 'ชอบอาหมวย', artist: 'Z9' },
+  { title: 'คำเดียวง่าย ๆ', artist: 'Z9' },
+  { title: 'ปล่อยปาก', artist: 'Atom Chanakan' },
+  { title: 'หนึ่งคืน', artist: 'Atom Chanakan' },
+  { title: 'เปล๊า!', artist: 'Ton Thanasit' },
+  { title: 'Long Trip', artist: 'Ton Thanasit' },
 ];
 
 // Curated International Hits (classic megahits + latest 2024–2025 chart toppers incl. The Weeknd)
@@ -709,7 +747,7 @@ export const CATEGORIES = {
       'Zom Marie', 'D GERRARD', 'Patrickananda', 'HYBS', 'Yented',
       'Television off', 'Moving and Cut', 'Freehand', 'No One Else', 'SLAPKISS',
       'Sarah Salola', 'LANDOKMAI', 'WIM', 'Phum Viphurit', 'Joey Phuwasit',
-      'PERSES', 'ATLAS', 'bamm'
+      'PERSES', 'ATLAS', 'bamm', 'MEYOU', 'Yungtarr', 'Z9', 'QLER'
     ]
   },
   'thai-indie': {
@@ -724,7 +762,8 @@ export const CATEGORIES = {
       'Moving and Cut', 'Freehand', 'HYBS', 'LANDOKMAI', 'Phum Viphurit',
       'Tilly Birds', 'Three Man Down', 'Only Monday', 'Fellow Fellow',
       'Serious Bacon', 'Tattoo Colour', 'Greasy Cafe', 'Desktop Error',
-      'Yellow Fang', 'The Yers', 'Lomosonic', 'Solitude Is Bliss', 'เขียนไขและวานิช'
+      'Yellow Fang', 'The Yers', 'Lomosonic', 'Solitude Is Bliss', 'เขียนไขและวานิช',
+      'QLER', 'MEYOU'
     ]
   },
   'thai-2010s': {
@@ -739,7 +778,7 @@ export const CATEGORIES = {
       'Big Ass', 'Labanoon', 'Paradox', 'Slot Machine', 'Mild', 'Lipta',
       'Tattoo Colour', '25hours', 'Musketeers', 'ETC.', 'Jetset\'er',
       'NUM KALA', 'Instinct', 'Oat Pramote', 'Pop Pongkool', 'Wan Thanakrit',
-      'Lula', 'Da Endorphine', 'New Jiew', 'Palmy'
+      'Lula', 'Da Endorphine', 'New Jiew', 'Palmy', 'Ae Jirakorn', 'Ton Thanasit'
     ]
   },
   'thai-90s-2000s': {
@@ -753,7 +792,7 @@ export const CATEGORIES = {
       'Asanee Wasan', 'Tata Young', 'D2B', 'Clash', 'Endorphine', 'Palmy',
       'Groove Riders', 'Pru', 'Flure', 'Pause', 'Blackhead', 'Zeal',
       'AB Normal', 'Taxi', 'Nuvo', 'Micro', 'J Jetrin', 'Four-Mod',
-      'K-OTIC', 'Faye Fang Kaew', 'Waii'
+      'K-OTIC', 'Faye Fang Kaew', 'Waii', 'Laolom'
     ]
   },
   'thai-lukthung': {
@@ -818,7 +857,8 @@ export const CATEGORIES = {
 };
 
 export const FEATURED_ARTISTS = [
-  'Mirrr', 'BLVCKHEART', 'THE TOYS', 'SARAN', 'Boy Peacemaker', 'Three Man Down', 'Tilly Birds', 'BOWKYLION', 'Jeff Satur',
+  'Mirrr', 'BLVCKHEART', 'MEYOU', 'QLER', 'Yungtarr', 'Z9', 'Atom Chanakan', 'Ae Jirakorn', 'Laolom', 'Ton Thanasit',
+  'THE TOYS', 'SARAN', 'Boy Peacemaker', 'Three Man Down', 'Tilly Birds', 'BOWKYLION', 'Jeff Satur',
   'NONT TANONT', 'INK WARUNTORN', 'PUN', 'Only Monday', 'Fellow Fellow',
   'Yented', 'Season Five', 'YOUNGOHM', 'WANYAi', 'MAIYARAP', 'Musketeers', 'Badmixy',
   'LAZYLOXY', 'SPRITE', 'SLAPKISS', 'LYKN', 'ETC.', 'วัชราวลี', 'Aof Pongsak', 'Pang Nakarin', 'Calories Blah Blah',
