@@ -51,13 +51,14 @@ app.get('/api/meta', (_req, res) => {
 
 app.post('/api/deck', async (req, res) => {
   try {
-    const { category, artists, customQueries, era, count } = req.body || {};
+    const { category, artists, customQueries, era, count, excludeIds } = req.body || {};
     const deck = await buildGameDeck({
       category: category || 'thai-modern',
       artists: Array.isArray(artists) ? artists : [],
       customQueries: Array.isArray(customQueries) ? customQueries : [],
       era: era || 'all',
       count: Math.max(3, Math.min(40, Number(count) || 10)),
+      excludeIds: Array.isArray(excludeIds) ? excludeIds.slice(0, 1500) : [],
     });
     res.json(deck);
   } catch (err) {

@@ -52,6 +52,7 @@ export class RoomManager {
       },
       players: [player],
       songs: [],
+      playedSongIds: new Set(),
       autocompletePool: [],
       currentRound: 0,
       roundStartedAt: null,
@@ -174,6 +175,7 @@ export class RoomManager {
         artists: room.settings.artists,
         era: room.settings.era,
         count: room.settings.rounds,
+        excludeIds: Array.from(room.playedSongIds || []),
       });
 
       if (!deck.songs || deck.songs.length === 0) {
@@ -181,6 +183,12 @@ export class RoomManager {
         this.broadcastRoomState(room);
         this.io.to(code).emit('room:error', { message: 'ไม่พบเพลงในหมวดหรือศิลปินที่เลือก ลองเปลี่ยนหมวดดูนะ' });
         return;
+      }
+
+      if (!room.playedSongIds) room.playedSongIds = new Set();
+      if (deck.historyReset) room.playedSongIds.clear();
+      for (const s of deck.songs) {
+        room.playedSongIds.add(String(s.id));
       }
 
       room.songs = deck.songs;

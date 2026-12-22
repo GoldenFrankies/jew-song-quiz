@@ -1048,7 +1048,11 @@ export async function buildGameDeck({
   customQueries = [],
   era = 'all',
   count = 10,
+  excludeIds = [],
 } = {}) {
+  const excludeSet = new Set(
+    Array.isArray(excludeIds) ? excludeIds.slice(0, 1500).map((id) => String(id)) : []
+  );
   let pool = [];
 
   if (Array.isArray(customQueries) && customQueries.length > 0) {
@@ -1070,9 +1074,26 @@ export async function buildGameDeck({
     );
     pool = deduplicateSongs(results.flat());
   } else if (category === 'mega-hits') {
-    const pickedHits = shuffleArray(MEGA_HITS_LIST).slice(0, Math.min(MEGA_HITS_LIST.length, Math.max(count + 8, 20)));
-    const results = await Promise.all(pickedHits.map((h) => fetchExactHitSong(h)));
-    pool = deduplicateSongs(results.filter(Boolean));
+    // Load all cached Mega Hits instantly so the no-repeat bag covers the full catalog!
+    const cachedMegaSongs = [];
+    const uncachedHits = [];
+    for (const h of MEGA_HITS_LIST) {
+      const cacheKey = `hit::${h.title.toLowerCase()}::${h.artist.toLowerCase()}`;
+      const cached = cacheStore.artists[cacheKey];
+      if (cached && cached.songs && cached.songs.length > 0) {
+        cachedMegaSongs.push(cached.songs[0]);
+      } else {
+        uncachedHits.push(h);
+      }
+    }
+
+    if (cachedMegaSongs.length >= Math.max(count, 20)) {
+      pool = deduplicateSongs(cachedMegaSongs);
+    } else {
+      const pickedUncached = shuffleArray(uncachedHits).slice(0, Math.max(count + 8, 20));
+      const fetched = await Promise.all(pickedUncached.map((h) => fetchExactHitSong(h)));
+      pool = deduplicateSongs([...cachedMegaSongs, ...fetched.filter(Boolean)]);
+    }
   } else {
     const catArtists = getArtistsForCategory(category);
     // Prioritize already-cached artists so starting a game is near-instant!
@@ -1082,19 +1103,11 @@ export async function buildGameDeck({
     });
     const uncachedArtists = catArtists.filter((a) => !cachedArtists.includes(a));
 
-    const targetArtistCount = Math.min(catArtists.length, Math.max(10, count + 2));
-    // Take mostly cached artists + at most 4 fresh uncached artists in parallel for variety without lag
+    const targetArtistCount = Math.min(catArtists.length, Math.max(16, count + 6));
+    // Take mostly cached artists + at most 3 fresh uncached artists in parallel for variety without lag
     const freshToFetch = shuffleArray(uncachedArtists).slice(0, cachedArtists.length >= 6 ? 3 : 8);
     const fromCached = shuffleArray(cachedArtists).slice(0, Math.max(0, targetArtistCount - freshToFetch.length));
     const pickedArtists = [...new Set([...fromCached, ...freshToFetch])];
-
-    // Always include Mirrr in thai-modern / thai-indie / all-thai / all-mix if space allows!
-    if (
-      ['thai-modern', 'thai-indie', 'all-thai', 'all-mix'].includes(category) &&
-      !pickedArtists.includes('Mirrr')
-    ) {
-      pickedArtists.unshift('Mirrr');
-    }
 
     // Fetch all picked artists in parallel (cached ones resolve in <1ms)
     const batchRes = await Promise.all(pickedArtists.map((a) => fetchSongsByArtist(a, 15)));
@@ -1117,39 +1130,63 @@ export async function buildGameDeck({
     }
   }
 
-  const shuffled = shuffleArray(pool);
-
-  // When playing a multi-artist category, avoid repeating the same artist back-to-back
-  if (!artists || artists.length === 0) {
-    const balanced = [];
+  // Helper: pick songs while keeping artists diverse (prefer 1 song per artist in multi-artist modes)
+  const isMultiArtistMode = !artists || artists.length === 0;
+  const pickDiverse = (candidates, needed, existingSongs = []) => {
+    const picked = [];
+    const pickedIds = new Set(existingSongs.map((s) => String(s.id)));
     const artistCount = new Map();
-    for (const song of shuffled) {
-      const aKey = normalizeText(song.artist);
-      const c = artistCount.get(aKey) || 0;
-      if (c < 2) {
-        balanced.push(song);
-        artistCount.set(aKey, c + 1);
-      }
-      if (balanced.length >= count) break;
+    for (const s of existingSongs) {
+      const aKey = normalizeText(s.artist);
+      artistCount.set(aKey, (artistCount.get(aKey) || 0) + 1);
     }
-    if (balanced.length >= Math.min(count, shuffled.length)) {
-      return {
-        songs: balanced.slice(0, count),
-        poolSize: pool.length,
-        autocompletePool: pool.slice(0, 250).map((s) => ({
-          id: s.id,
-          title: s.title,
-          cleanTitle: s.cleanTitle,
-          artist: s.artist,
-        })),
-      };
+
+    const passes = isMultiArtistMode ? [1, 2, Infinity] : [Infinity];
+    for (const maxPerArtist of passes) {
+      if (picked.length >= needed) break;
+      for (const song of candidates) {
+        if (picked.length >= needed) break;
+        const sid = String(song.id);
+        if (pickedIds.has(sid)) continue;
+        const aKey = normalizeText(song.artist);
+        const c = artistCount.get(aKey) || 0;
+        if (c < maxPerArtist) {
+          picked.push(song);
+          pickedIds.add(sid);
+          artistCount.set(aKey, c + 1);
+        }
+      }
+    }
+    return picked;
+  };
+
+  // No-Repeat Bag: separate unplayed songs from previously played songs
+  const freshPool = shuffleArray(pool.filter((s) => !excludeSet.has(String(s.id))));
+  const usedPool = shuffleArray(pool.filter((s) => excludeSet.has(String(s.id))));
+
+  let chosen = [];
+  let historyReset = false;
+
+  if (freshPool.length >= count) {
+    chosen = pickDiverse(freshPool, count);
+  } else {
+    // Take all remaining fresh songs first, then refill from shuffled used pool and signal a bag reset
+    chosen = pickDiverse(freshPool, freshPool.length);
+    const needed = count - chosen.length;
+    if (needed > 0 && usedPool.length > 0) {
+      chosen = [...chosen, ...pickDiverse(usedPool, needed, chosen)];
+    }
+    if (excludeSet.size > 0) {
+      historyReset = true;
     }
   }
 
   return {
-    songs: shuffled.slice(0, count),
+    songs: chosen.slice(0, count),
     poolSize: pool.length,
-    autocompletePool: pool.slice(0, 250).map((s) => ({
+    historyReset,
+    remainingFresh: historyReset ? Math.max(0, pool.length - chosen.length) : Math.max(0, freshPool.length - chosen.length),
+    autocompletePool: shuffleArray(pool).slice(0, 250).map((s) => ({
       id: s.id,
       title: s.title,
       cleanTitle: s.cleanTitle,

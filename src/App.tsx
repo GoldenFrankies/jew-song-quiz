@@ -127,20 +127,54 @@ export default function App() {
         });
         setScreen('solo');
       } else {
+        const effCategory = args.category || selectedCategory;
+        const effArtists = args.artists ?? selectedArtists;
+        const effEra = args.era || selectedEra;
+        const bucketKey =
+          args.customQueries && args.customQueries.length > 0
+            ? 'custom'
+            : effArtists.length > 0
+            ? `artists:${[...effArtists].sort().join(',')}:${effEra}`
+            : `cat:${effCategory}:${effEra}`;
+
+        let prevPlayedIds: string[] = [];
+        try {
+          const raw = localStorage.getItem('jew_played_songs_v1');
+          const store = raw ? JSON.parse(raw) : {};
+          if (Array.isArray(store[bucketKey])) {
+            prevPlayedIds = store[bucketKey];
+          }
+        } catch {
+          // ignore storage errors
+        }
+
         const res = await fetch('/api/deck', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            category: args.category || selectedCategory,
-            artists: args.artists ?? selectedArtists,
+            category: effCategory,
+            artists: effArtists,
             customQueries: args.customQueries || [],
-            era: args.era || selectedEra,
+            era: effEra,
             count: args.mode === 'rush60' ? 25 : args.count || selectedCount,
+            excludeIds: prevPlayedIds,
           }),
         });
         const data = await res.json();
         if (!res.ok || !data.songs?.length) {
           throw new Error(data.error || 'ไม่พบเพลงในเงื่อนไขที่เลือก ลองเปลี่ยนหมวดหรือศิลปินดูนะ');
+        }
+
+        try {
+          const raw = localStorage.getItem('jew_played_songs_v1');
+          const store = raw ? JSON.parse(raw) : {};
+          const newIds = data.songs.map((s: Song) => String(s.id));
+          store[bucketKey] = data.historyReset
+            ? newIds
+            : Array.from(new Set([...prevPlayedIds, ...newIds])).slice(-1000);
+          localStorage.setItem('jew_played_songs_v1', JSON.stringify(store));
+        } catch {
+          // ignore storage errors
         }
 
         const catName = categories.find((c) => c.id === (args.category || selectedCategory))?.name || 'ทายเพลง';
