@@ -107,6 +107,30 @@ export const ARTIST_ALIAS_GROUPS = [
   ['waii', 'หวาย'],
   ['3.2.1', 'ทรีทูวัน', '321'],
   ['kamikaze', 'กามิกาเซ่', 'กามิกาเซ'],
+  ['saran', 'sarun', 'สรัล', 'ซารัน'],
+  ['sprite', 'สไปรท์', 'สไปร์ท'],
+  ['guygeegee', 'กายจีจี', 'กาย จีจี'],
+  ['gavin:d', 'gavind', 'กวิน', 'กวินท์'],
+  ['nicecnx', 'ไนซ์ซีเอ็นเอ็กซ์', 'ไนซ์'],
+  ['1mill', 'วันมิลล์', 'วันมิล'],
+  ['fiixd', 'ฟิกซ์'],
+  ['p-hot', 'พีฮอต'],
+  ['rachyo', 'รัชโย'],
+  ['slapkiss', 'สแลปคิส', 'สแลปคิสส์'],
+  ['freehand', 'ฟรีแฮนด์'],
+  ['television off', 'เทเลวิชั่นออฟ'],
+  ['moving and cut', 'มูฟวิ่งแอนด์คัท'],
+  ['lykn', 'ไลแคน'],
+  ['atlas', 'แอทลาส'],
+  ['perses', 'เพอร์เซส'],
+  ['dice', 'ไดซ์'],
+  ['bamm', 'แบม'],
+  ['etc.', 'อีทีซี'],
+  ['jetset\'er', 'เจ็ตเซ็ตเตอร์', 'เจ็ทเซ็ทเตอร์'],
+  ['instinct', 'อินสติงต์'],
+  ['retrospect', 'เรโทรสเปกต์', 'เรโทรสเปค'],
+  ['new jiew', 'นิว จิ๋ว', 'นิวจิ๋ว'],
+  ['wan thanakrit', 'ว่าน ธนกฤต', 'ว่านธนกฤต', 'ว่าน'],
 ];
 
 export const SONG_ALIAS_GROUPS = [
@@ -408,6 +432,56 @@ export const MEGA_HITS_LIST = [
   { title: 'ลืมแทบไม่ไหว', artist: 'SARAN' },
   { title: 'ตกหลุมรักรอบที่ล้าน', artist: 'KINKAWORN' },
   { title: 'ขอให้เธอใจดี', artist: 'FREEHAND' },
+  // SARAN + แร็ป / Hip-Hop / R&B
+  { title: 'ใจพัง', artist: 'SARAN' },
+  { title: 'ไม่ต้องห่วง', artist: 'SARAN' },
+  { title: 'Morning', artist: 'LAZYLOXY' },
+  { title: 'อยากนอนกับเธอ', artist: 'OG-ANIC' },
+  { title: 'ทน', artist: 'SPRITE' },
+  { title: 'บังอร', artist: 'SPRITE' },
+  { title: 'ปิก้า ปิก้า', artist: 'SPRITE' },
+  { title: 'ผูกพันต้องลา', artist: 'GAVIN:D' },
+  { title: 'A รักได้ป่าว', artist: 'GAVIN:D' },
+  { title: 'หลอก', artist: 'NICECNX' },
+  { title: 'เบอร์มาดิ', artist: 'P-HOT' },
+  { title: 'Bye Bye', artist: 'P-HOT' },
+  { title: 'ฉบับปรับปรุง', artist: 'ZENTYARB' },
+  { title: 'ยอมขอบตาดำ', artist: 'RachYO' },
+  // อินดี้ / อกหัก / ฟังสบายยุคใหม่
+  { title: 'แฟนเก่าคนโปรด', artist: 'SLAPKISS' },
+  { title: 'ให้ลืมได้ไง', artist: 'SLAPKISS' },
+  { title: 'รสหวาน', artist: 'FREEHAND' },
+  { title: 'ฝันที่ไม่ปลอดภัย', artist: 'Television off' },
+  { title: 'ปล่อยให้ตัวฉันไป', artist: 'Moving and Cut' },
+  { title: 'ผู้ถูกเลือกให้ผิดหวัง', artist: 'เรนิษรา' },
+  { title: 'แก้มน้องนางนั้นแดงกว่าใคร', artist: 'เขียนไขและวานิช' },
+  { title: 'เจ้าสาวไฉไล', artist: 'อภิรมย์' },
+  { title: 'ผิงไฟ', artist: 'อภิรมย์' },
+  { title: 'ทิ้งไว้อย่างพอใจ', artist: 'Purpeech' },
+  // T-Pop ยุคนี้
+  { title: 'ฉ่ำ', artist: 'LYKN' },
+  { title: 'LOLAY', artist: 'ATLAS' },
+  { title: 'มังคุด', artist: 'ATLAS' },
+  { title: 'MY TIME', artist: 'PERSES' },
+  { title: 'น่ารักน้อยลงหน่อย', artist: 'PERSES' },
+  { title: 'Mona Lisa', artist: 'DICE' },
+  { title: 'โดนเทแต่เท่ค่ะ', artist: 'bamm' },
+  // Pop-Rock / คลาสสิกร้องตามได้ทั้งประเทศ
+  { title: 'ลูกอม', artist: 'วัชราวลี' },
+  { title: 'ร่มสีเทา', artist: 'วัชราวลี' },
+  { title: 'เธอคือใคร', artist: 'ETC.' },
+  { title: 'เปลี่ยน', artist: 'ETC.' },
+  { title: 'จูบ', artist: 'Jetset\'er' },
+  { title: 'เธอเก่ง', artist: 'Jetset\'er' },
+  { title: 'โปรดส่งใครมารักฉันที', artist: 'Instinct' },
+  { title: 'ไม่มีเธอ', artist: 'Retrospect' },
+  { title: 'ปล่อยฉัน', artist: 'Retrospect' },
+  { title: 'ไม่รัก...ไม่ต้อง', artist: 'New Jiew' },
+  { title: 'คนเจ้าน้ำตา', artist: 'New Jiew' },
+  { title: 'เรื่องที่ขอ', artist: 'Lula' },
+  { title: 'ตุ๊กตาหน้ารถ', artist: 'Lula' },
+  { title: 'อยู่บำรุง', artist: 'Wan Thanakrit' },
+  { title: 'ระยะปลอดภัย', artist: 'Wan Thanakrit' },
 ];
 
 export const CATEGORIES = {
@@ -528,9 +602,10 @@ export const CATEGORIES = {
 };
 
 export const FEATURED_ARTISTS = [
-  'Mirrr', 'BLVCKHEART', 'THE TOYS', 'Three Man Down', 'Tilly Birds', 'BOWKYLION', 'Jeff Satur',
+  'Mirrr', 'BLVCKHEART', 'THE TOYS', 'SARAN', 'Three Man Down', 'Tilly Birds', 'BOWKYLION', 'Jeff Satur',
   'NONT TANONT', 'INK WARUNTORN', 'PUN', 'Only Monday', 'Fellow Fellow',
   'Yented', 'Season Five', 'YOUNGOHM', 'WANYAi', 'MAIYARAP', 'Musketeers', 'Badmixy',
+  'LAZYLOXY', 'SPRITE', 'SLAPKISS', 'LYKN', 'ETC.', 'วัชราวลี',
   'Dept', 'Safeplanet', 'Anatomy Rabbit', 'BUS because of you i shine',
   '4EVE', 'PROXIE', 'Polycat', 'Billkin', 'PP Krit', 'Bodyslam',
   'Cocktail', 'Potato', 'Loso', 'Silly Fools', 'Joey Phuwasit',
@@ -1124,7 +1199,7 @@ export function getCacheStats() {
 // Warm up popular Thai artists in background on server start
 export async function warmupPopularArtists() {
   const priority = [
-    'Mirrr', 'BLVCKHEART', 'THE TOYS', 'Three Man Down', 'Tilly Birds', 'BOWKYLION',
+    'Mirrr', 'BLVCKHEART', 'THE TOYS', 'SARAN', 'Three Man Down', 'Tilly Birds', 'BOWKYLION',
     'Jeff Satur', 'NONT TANONT', 'INK WARUNTORN', 'PUN',
     'Only Monday', 'Fellow Fellow', 'BUS because of you i shine', '4EVE'
   ];
