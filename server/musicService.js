@@ -131,6 +131,20 @@ export const ARTIST_ALIAS_GROUPS = [
   ['retrospect', 'เรโทรสเปกต์', 'เรโทรสเปค'],
   ['new jiew', 'นิว จิ๋ว', 'นิวจิ๋ว'],
   ['wan thanakrit', 'ว่าน ธนกฤต', 'ว่านธนกฤต', 'ว่าน'],
+  ['boy peacemaker', 'บอย พีซเมกเกอร์', 'บอยพีซเมกเกอร์', 'บอย peacemaker', 'peacemaker', 'พีซเมกเกอร์'],
+  ['aof pongsak', 'อ๊อฟ ปองศักดิ์', 'อ๊อฟปองศักดิ์', 'อ๊อฟ'],
+  ['pang nakarin', 'ป้าง นครินทร์', 'ป้างนครินทร์', 'ป้าง'],
+  ['calories blah blah', 'แคลอรี่ส์ บลาห์ บลาห์', 'แคลอรี่ส์'],
+  ['tor saksit', 'โต๋ ศักดิ์สิทธิ์', 'โต๋ศักดิ์สิทธิ์', 'โต๋'],
+  ['ben chalatit', 'เบน ชลาทิศ', 'เบนชลาทิศ'],
+  ['gun napat', 'กัน นภัทร', 'กันนภัทร'],
+  ['bie sukrit', 'บี้ สุกฤษฎิ์', 'บี้สุกฤษฎิ์', 'บี้ เดอะสตาร์'],
+  ['ice sarunyu', 'ไอซ์ ศรัณยู', 'ไอซ์ศรัณยู'],
+  ['rose sirintip', 'โรส ศิรินทิพย์', 'โรสศิรินทิพย์'],
+  ['punch', 'พั้นช์', 'พั้นช์ วรกาญจน์'],
+  ['parn thanaporn', 'ปาน ธนพร', 'ปานธนพร'],
+  ['palapon', 'พลพล'],
+  ['lydia', 'ลิเดีย', 'ลิเดีย ศรัณย์รัชต์'],
 ];
 
 export const SONG_ALIAS_GROUPS = [
@@ -482,6 +496,41 @@ export const MEGA_HITS_LIST = [
   { title: 'ตุ๊กตาหน้ารถ', artist: 'Lula' },
   { title: 'อยู่บำรุง', artist: 'Wan Thanakrit' },
   { title: 'ระยะปลอดภัย', artist: 'Wan Thanakrit' },
+  // Boy Peacemaker + ตำนานเพลงช้า-อกหัก-คาราโอเกะยุค 2000s–2010s
+  { title: 'ส่วนเกิน', artist: 'Boy Peacemaker' },
+  { title: 'ความอ่อนแอ', artist: 'Boy Peacemaker' },
+  { title: 'เนื้อคู่', artist: 'Boy Peacemaker' },
+  { title: 'เหงา', artist: 'Boy Peacemaker' },
+  { title: 'การเปลี่ยนแปลง', artist: 'Boy Peacemaker' },
+  { title: 'พื้นที่ทับซ้อน', artist: 'Boy Peacemaker' },
+  { title: 'จากคนรักเก่า', artist: 'Aof Pongsak' },
+  { title: 'แทงข้างหลัง..ทะลุถึงหัวใจ', artist: 'Aof Pongsak' },
+  { title: 'จุดอ่อนของฉันอยู่ที่หัวใจ', artist: 'Aof Pongsak' },
+  { title: 'เรื่องจริงยิ่งกว่านิยาย', artist: 'Aof Pongsak' },
+  { title: 'คนที่ไม่เข้าตา', artist: 'Calories Blah Blah' },
+  { title: 'อยากรู้...แต่ไม่อยากถาม', artist: 'Calories Blah Blah' },
+  { title: 'แพ้คำว่ารัก', artist: 'Calories Blah Blah' },
+  { title: 'ภูมิแพ้กรุงเทพ', artist: 'Pang Nakarin' },
+  { title: 'คนมีเสน่ห์', artist: 'Pang Nakarin' },
+  { title: 'ทำอะไรสักอย่าง', artist: 'Pang Nakarin' },
+  { title: 'คบไม่ได้', artist: 'Pang Nakarin' },
+  { title: 'รักเธอ', artist: 'Tor Saksit' },
+  { title: 'คนข้างล่าง', artist: 'Ben Chalatit' },
+  { title: 'ระยะทำใจ', artist: 'Gun Napat' },
+  { title: 'ครึ่งใจ', artist: 'Gun Napat' },
+  { title: 'I Need Somebody', artist: 'Bie Sukrit' },
+  { title: 'จังหวะหัวใจ', artist: 'Bie Sukrit' },
+  { title: 'คนใจง่าย', artist: 'Ice Sarunyu' },
+  { title: 'ก้อนหินก้อนนั้น', artist: 'Rose Sirintip' },
+  { title: 'คำขอร้องของผู้หญิงตาดำๆ', artist: 'Punch' },
+  { title: 'เราคงต้องเป็นแฟนกัน', artist: 'Punch' },
+  { title: 'ตบมือข้างเดียว', artist: 'Parn Thanaporn' },
+  { title: 'หวง', artist: 'Parn Thanaporn' },
+  { title: 'คนเดินถนน', artist: 'Palapon' },
+  { title: 'ยังยิ้มได้', artist: 'Palapon' },
+  { title: 'ว่างแล้วช่วยโทรกลับ', artist: 'Lydia' },
+  { title: 'คิดถึงฉันไหมเวลาที่เธอ', artist: 'Taxi' },
+  { title: 'ต่อหน้าฉัน', artist: 'D2B' },
 ];
 
 export const CATEGORIES = {
@@ -602,10 +651,10 @@ export const CATEGORIES = {
 };
 
 export const FEATURED_ARTISTS = [
-  'Mirrr', 'BLVCKHEART', 'THE TOYS', 'SARAN', 'Three Man Down', 'Tilly Birds', 'BOWKYLION', 'Jeff Satur',
+  'Mirrr', 'BLVCKHEART', 'THE TOYS', 'SARAN', 'Boy Peacemaker', 'Three Man Down', 'Tilly Birds', 'BOWKYLION', 'Jeff Satur',
   'NONT TANONT', 'INK WARUNTORN', 'PUN', 'Only Monday', 'Fellow Fellow',
   'Yented', 'Season Five', 'YOUNGOHM', 'WANYAi', 'MAIYARAP', 'Musketeers', 'Badmixy',
-  'LAZYLOXY', 'SPRITE', 'SLAPKISS', 'LYKN', 'ETC.', 'วัชราวลี',
+  'LAZYLOXY', 'SPRITE', 'SLAPKISS', 'LYKN', 'ETC.', 'วัชราวลี', 'Aof Pongsak', 'Pang Nakarin', 'Calories Blah Blah',
   'Dept', 'Safeplanet', 'Anatomy Rabbit', 'BUS because of you i shine',
   '4EVE', 'PROXIE', 'Polycat', 'Billkin', 'PP Krit', 'Bodyslam',
   'Cocktail', 'Potato', 'Loso', 'Silly Fools', 'Joey Phuwasit',
@@ -1199,7 +1248,7 @@ export function getCacheStats() {
 // Warm up popular Thai artists in background on server start
 export async function warmupPopularArtists() {
   const priority = [
-    'Mirrr', 'BLVCKHEART', 'THE TOYS', 'SARAN', 'Three Man Down', 'Tilly Birds', 'BOWKYLION',
+    'Mirrr', 'BLVCKHEART', 'THE TOYS', 'SARAN', 'Boy Peacemaker', 'Three Man Down', 'Tilly Birds', 'BOWKYLION',
     'Jeff Satur', 'NONT TANONT', 'INK WARUNTORN', 'PUN',
     'Only Monday', 'Fellow Fellow', 'BUS because of you i shine', '4EVE'
   ];
